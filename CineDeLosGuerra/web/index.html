@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Cine de los Guerra</title>
+<style>
+  :root{ --bg:#0D0D10; --card:#1A1A20; --text:#FFFFFF; --muted:#B3B3B3; --accent:#E50914; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header{ display:flex; align-items:center; gap:10px; padding:16px 16px 8px; }
+  header h1{ font-size:21px; margin:0; flex:1; }
+  #aboutBtn{ background:var(--card); color:var(--muted); border:0; border-radius:18px;
+    padding:9px 14px; font-size:12px; }
+  #searchBox{ width:calc(100% - 32px); margin:4px 16px 12px; height:44px; border:0;
+    border-radius:10px; background:var(--card); color:var(--text); font-size:15px; padding:0 12px; }
+  #searchBox::placeholder{ color:var(--muted); }
+  .hero{ margin:0 16px 8px; }
+  .hero img{ width:100%; height:210px; object-fit:cover; border-radius:6px; background:var(--card); display:block; }
+  .hero .tag{ color:var(--accent); font-size:11px; font-weight:700; letter-spacing:1px; margin:10px 0 2px; }
+  .hero h2{ font-size:20px; margin:0 0 2px; }
+  .meta{ color:var(--muted); font-size:13px; }
+  .playBtn{ display:block; width:100%; margin-top:10px; height:48px; border:0; border-radius:8px;
+    background:#fff; color:#000; font-size:16px; font-weight:700; }
+  .chips{ display:flex; gap:8px; overflow-x:auto; padding:8px 16px 4px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chip{ flex:0 0 auto; background:var(--card); color:var(--text); border:0; border-radius:18px;
+    padding:9px 14px; font-size:13px; }
+  section{ margin-top:6px; }
+  section h3{ font-size:17px; margin:16px 16px 8px; }
+  .row{ display:flex; gap:10px; overflow-x:auto; padding:0 16px 6px; scrollbar-width:none; }
+  .row::-webkit-scrollbar{ display:none; }
+  .card{ flex:0 0 auto; width:112px; }
+  .card img{ width:112px; height:158px; object-fit:cover; border-radius:6px; background:var(--card); display:block; }
+  .card .t{ font-size:12px; margin-top:5px; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2;
+    -webkit-box-orient:vertical; overflow:hidden; }
+  .card .y{ color:var(--muted); font-size:11px; }
+  .result{ display:flex; gap:12px; padding:6px 16px; align-items:flex-start; }
+  .result img{ width:52px; height:74px; object-fit:cover; border-radius:4px; background:var(--card); }
+  .result .t{ font-size:15px; font-weight:700; }
+  footer{ text-align:center; color:var(--muted); font-size:12px; padding:18px 0 30px; }
+  .view{ display:none; } .view.on{ display:block; }
+  #detail img.big{ width:100%; height:300px; object-fit:cover; background:var(--card); display:block; }
+  #detail .inner{ padding:14px 16px 28px; }
+  #detail h2{ font-size:23px; margin:0 0 6px; }
+  .synH{ color:var(--accent); font-size:12px; font-weight:700; letter-spacing:1px; margin:20px 0 6px; }
+  .syn{ font-size:15px; line-height:1.45; }
+  .subNote{ color:var(--muted); font-size:13px; margin-top:14px; }
+  .backBtn{ background:var(--card); color:var(--text); border:0; border-radius:18px;
+    padding:9px 14px; font-size:13px; margin:14px 16px 0; }
+  #player{ background:#000; min-height:100vh; }
+  #player h2{ font-size:15px; padding:12px 16px; margin:0; }
+  #player video{ width:100%; max-height:80vh; background:#000; display:block; }
+  #aboutModal{ position:fixed; inset:0; background:rgba(0,0,0,.75); display:none;
+    align-items:center; justify-content:center; z-index:50; }
+  #aboutModal .box{ background:var(--card); border-radius:12px; margin:0 24px; padding:20px; max-width:420px; }
+  #aboutModal h2{ margin:0 0 10px; font-size:18px; }
+  #aboutModal p{ color:var(--muted); font-size:14px; line-height:1.5; }
+  #aboutModal button{ width:100%; height:44px; border:0; border-radius:8px; background:#fff;
+    color:#000; font-weight:700; font-size:15px; }
+</style>
+</head>
+<body>
+
+<div id="home" class="view on">
+  <header>
+    <h1>El Cine de los Guerra</h1>
+    <button id="aboutBtn">Acerca de</button>
+  </header>
+  <input id="searchBox" type="text" placeholder="Buscar películas…" autocomplete="off">
+  <div id="content"></div>
+  <footer id="foot"></footer>
+</div>
+
+<div id="detail" class="view">
+  <button class="backBtn" id="detailBack">‹ Volver</button>
+  <img class="big" id="dPoster" alt="">
+  <div class="inner">
+    <h2 id="dTitle"></h2>
+    <div class="meta" id="dMeta"></div>
+    <button class="playBtn" id="dPlay">▶&nbsp; Reproducir</button>
+    <div class="synH">SINOPSIS</div>
+    <div class="syn" id="dSyn"></div>
+    <div class="subNote" id="dSubs"></div>
+  </div>
+</div>
+
+<div id="player" class="view">
+  <button class="backBtn" id="playerBack">‹ Volver</button>
+  <h2 id="pTitle"></h2>
+  <video id="video" controls preload="metadata" crossorigin="anonymous"></video>
+</div>
+
+<div id="aboutModal">
+  <div class="box">
+    <h2>El Cine de los Guerra</h2>
+    <p>Películas completas en español, gratis y legales: clásicos de dominio público
+       conservados por la biblioteca abierta Internet Archive. Sin anuncios.</p>
+    <p>Versión 1.0 para iPhone · 794 películas verificadas.</p>
+    <button id="aboutClose">Cerrar</button>
+  </div>
+</div>
+
+<script src="catalogo.js"></script>
+<script>
+(function(){
+  "use strict";
+  var GENRES = ["Destacados","Terror","Drama","Comedia","Acción","Ciencia ficción","Misterio",
+    "Romance","Musical","Bélica","Oeste","Animación","Documental","Clásicos"];
+  var all = (window.CATALOGO && window.CATALOGO.peliculas) || [];
+  var byId = {};
+  all.forEach(function(m){ byId[m.identifier] = m; });
+  var current = null;
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function metaLine(m){
+    var parts = [];
+    if (m.anio > 0) parts.push(m.anio);
+    if (m.duracion_min > 0) parts.push(Math.floor(m.duracion_min/60) + " h " + (m.duracion_min%60) + " min");
+    if (m.genero) parts.push(m.genero);
+    return parts.join("  •  ");
+  }
+  function byGenre(g){
+    return all.filter(function(m){ return m.genero === g; })
+      .sort(function(a,b){ return a.titulo.toLowerCase() < b.titulo.toLowerCase() ? -1 : 1; });
+  }
+  function show(id){
+    ["home","detail","player"].forEach(function(v){
+      document.getElementById(v).classList.toggle("on", v === id);
+    });
+    window.scrollTo(0,0);
+  }
+
+  function buildHome(){
+    var q = document.getElementById("searchBox").value.trim().toLowerCase();
+    var box = document.getElementById("content");
+    if (q.length > 0){ buildResults(box, q); return; }
+    var html = "";
+    var featured = null;
+    all.forEach(function(m){ if (!featured || m.duracion_min > featured.duracion_min) featured = m; });
+    if (featured){
+      html += '<div class="hero" data-open="' + esc(featured.identifier) + '">'
+        + '<img src="' + esc(featured.poster_url) + '" alt="">'
+        + '<div class="tag">DESTACADA</div><h2>' + esc(featured.titulo) + '</h2>'
+        + '<div class="meta">' + esc(metaLine(featured)) + '</div>'
+        + '<button class="playBtn" data-play="' + esc(featured.identifier) + '">▶&nbsp; Reproducir</button></div>';
+    }
+    html += '<div class="chips">';
+    GENRES.slice(1).forEach(function(g){
+      if (byGenre(g).length) html += '<button class="chip" data-genre="' + esc(g) + '">' + esc(g) + '</button>';
+    });
+    html += '</div>';
+    GENRES.slice(1).forEach(function(g){
+      var ms = byGenre(g);
+      if (!ms.length) return;
+      html += '<section id="sec-' + esc(g) + '"><h3>' + esc(g) + '</h3><div class="row">';
+      ms.forEach(function(m){
+        html += '<div class="card" data-open="' + esc(m.identifier) + '">'
+          + '<img loading="lazy" src="' + esc(m.poster_url) + '" alt="">'
+          + '<div class="t">' + esc(m.titulo) + '</div>'
+          + '<div class="y">' + (m.anio > 0 ? m.anio : "") + '</div></div>';
+      });
+      html += '</div></section>';
+    });
+    box.innerHTML = html;
+    document.getElementById("foot").textContent =
+      all.length + " películas · Todo en español · Sin anuncios";
+  }
+
+  function buildResults(box, q){
+    var found = all.filter(function(m){
+      return m.titulo.toLowerCase().indexOf(q) >= 0 || m.genero.toLowerCase().indexOf(q) >= 0;
+    });
+    var html = '<section><h3>Resultados para «' + esc(q) + '»</h3>';
+    if (!found.length) html += '<div class="result"><div class="meta">Sin resultados. Prueba con otro título.</div></div>';
+    found.forEach(function(m){
+      html += '<div class="result" data-open="' + esc(m.identifier) + '">'
+        + '<img loading="lazy" src="' + esc(m.poster_url) + '" alt="">'
+        + '<div><div class="t">' + esc(m.titulo) + '</div>'
+        + '<div class="meta">' + esc(metaLine(m)) + '</div></div></div>';
+    });
+    html += '</section>';
+    box.innerHTML = html;
+    document.getElementById("foot").textContent = "";
+  }
+
+  function openDetail(id){
+    var m = byId[id]; if (!m) return;
+    current = m;
+    document.getElementById("dPoster").src = m.poster_url;
+    document.getElementById("dTitle").textContent = m.titulo;
+    document.getElementById("dMeta").textContent = metaLine(m);
+    document.getElementById("dSyn").textContent = m.sinopsis;
+    document.getElementById("dSubs").textContent =
+      m.subtitulos_es ? "Subtítulos en español disponibles" : "";
+    show("detail");
+  }
+
+  function srtToVtt(text){
+    return "WEBVTT\n\n" + text.replace(/\r\n/g,"\n").replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
+  }
+
+  function openPlayer(id){
+    var m = byId[id]; if (!m) return;
+    current = m;
+    var v = document.getElementById("video");
+    document.getElementById("pTitle").textContent = m.titulo;
+    while (v.firstChild) v.removeChild(v.firstChild);
+    v.removeAttribute("src");
+    v.poster = m.poster_url || "";
+    var src = document.createElement("source");
+    src.src = m.stream_url; src.type = "video/mp4";
+    v.appendChild(src);
+    if (m.subtitulos_es){
+      fetch(m.subtitulos_es).then(function(r){ return r.text(); }).then(function(txt){
+        var blob = new Blob([srtToVtt(txt)], {type:"text/vtt"});
+        var tr = document.createElement("track");
+        tr.kind = "subtitles"; tr.label = "Español"; tr.srclang = "es";
+        tr.src = URL.createObjectURL(blob); tr.default = true;
+        v.appendChild(tr);
+      }).catch(function(){ /* sin subtítulos utilizables */ });
+    }
+    v.load();
+    show("player");
+  }
+
+  document.getElementById("content").addEventListener("click", function(e){
+    var play = e.target.closest("[data-play]");
+    if (play){ openPlayer(play.getAttribute("data-play")); return; }
+    var open = e.target.closest("[data-open]");
+    if (open){ openDetail(open.getAttribute("data-open")); return; }
+    var chip = e.target.closest("[data-genre]");
+    if (chip){
+      var sec = document.getElementById("sec-" + chip.getAttribute("data-genre"));
+      if (sec) sec.scrollIntoView({behavior:"smooth"});
+    }
+  });
+  document.getElementById("searchBox").addEventListener("input", buildHome);
+  document.getElementById("dPlay").addEventListener("click", function(){
+    if (current) openPlayer(current.identifier);
+  });
+  document.getElementById("detailBack").addEventListener("click", function(){ show("home"); });
+  document.getElementById("playerBack").addEventListener("click", function(){
+    var v = document.getElementById("video");
+    v.pause(); v.removeAttribute("src"); v.load();
+    show("detail");
+  });
+  document.getElementById("aboutBtn").addEventListener("click", function(){
+    document.getElementById("aboutModal").style.display = "flex";
+  });
+  document.getElementById("aboutClose").addEventListener("click", function(){
+    document.getElementById("aboutModal").style.display = "none";
+  });
+
+  buildHome();
+})();
+</script>
+</body>
+</html>
