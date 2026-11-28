@@ -10,7 +10,8 @@
 		606060606060606060606060 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101010101010101010101010 /* AppDelegate.swift */; };
 		707070707070707070707070 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 202020202020202020202020 /* ViewController.swift */; };
 		808080808080808080808080 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 404040404040404040404040 /* LaunchScreen.storyboard */; };
-		909090909090909090909090 /* game in Resources */ = {isa = PBXBuildFile; fileRef = 505050505050505050505050 /* web */; };
+		909090909090909090909090 /* web in Resources */ = {isa = PBXBuildFile; fileRef = 505050505050505050505050 /* web */; };
+		A0A0A0A0A0A0A0A0A0A0A0A0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B0B0B0B0B0B0B0B0B0B0B0B0 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,8 +46,7 @@
 		333333333333333333333333 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				B0B0B0B0B0B0B0B0B0B0B0B0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		555555555555555555555555 /* CineDeLosGuerra.app */,
+				555555555555555555555555 /* CineDeLosGuerra.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -81,8 +81,7 @@
 			);
 			name = CineDeLosGuerra;
 			productName = CineDeLosGuerra;
-			productReference = B0B0B0B0B0B0B0B0B0B0B0B0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		555555555555555555555555 /* CineDeLosGuerra.app */;
+			productReference = 555555555555555555555555 /* CineDeLosGuerra.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -123,7 +122,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				808080808080808080808080 /* LaunchScreen.storyboard in Resources */,
-				909090909090909090909090 /* game in Resources */,
+				909090909090909090909090 /* web in Resources */,
+				A0A0A0A0A0A0A0A0A0A0A0A0 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
